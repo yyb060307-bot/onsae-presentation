@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>온새의 고민상담 LIVE · 진짜 사람처럼 반응해 주는 나만의 대화상대</title>
+<style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+video{position:fixed;inset:0;width:100vw;height:100vh;object-fit:contain;background:#000}
+#cover{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;
+ background:radial-gradient(ellipse at center,rgba(20,20,40,.55),rgba(0,0,0,.85));color:#fff;cursor:pointer;text-align:center;transition:opacity .4s}
+#cover.hide{opacity:0;pointer-events:none}
+#cover h1{margin:0;font-size:clamp(28px,4.5vw,64px);font-weight:800;letter-spacing:-.02em}
+#cover p{margin:0;font-size:clamp(16px,1.8vw,26px);opacity:.85}
+#play{width:clamp(80px,9vw,130px);height:clamp(80px,9vw,130px);border-radius:50%;background:#ff4d6d;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 40px rgba(255,77,109,.5)}
+#play::after{content:"";margin-left:8%;border-style:solid;border-width:22px 0 22px 36px;border-color:transparent transparent transparent #fff}
+#hint{position:fixed;bottom:16px;right:20px;color:#fff;opacity:0;font-size:14px;transition:opacity .3s}
+body:hover #hint{opacity:.5}
+</style></head><body>
+<video id="v" playsinline controlslist="nodownload" preload="auto" src="onsae.mp4"></video>
+<div id="cover"><h1>온새의 고민상담 LIVE</h1><p>진짜 사람처럼 반응해 주는 나만의 대화상대</p><div id="play"></div><p style="font-size:15px;opacity:.6">클릭하거나 스페이스바를 누르면 재생됩니다</p></div>
+<div id="hint">스페이스: 재생/일시정지 · ← →: 5초 이동 · F: 전체화면</div>
+<script>
+const v=document.getElementById('v'),c=document.getElementById('cover');
+function toggle(){ if(v.paused){v.muted=false;v.volume=1;v.play();c.classList.add('hide');} else v.pause(); }
+c.addEventListener('click',toggle); v.addEventListener('click',toggle);
+document.addEventListener('keydown',e=>{
+ if(e.code==='Space'){e.preventDefault();toggle();}
+ else if(e.key==='ArrowRight'){v.currentTime=Math.min(v.duration,v.currentTime+5);}
+ else if(e.key==='ArrowLeft'){v.currentTime=Math.max(0,v.currentTime-5);}
+ else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();}
+});
+</script></body></html>
